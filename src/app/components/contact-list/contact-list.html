@@ -8,8 +8,30 @@
   </thead>
 
   <tbody>
-    @for (contact of contacts; track contact.id) {
-      <app-contact-row [contact]="contact"></app-contact-row>
+
+    @if (cargando()) {
+
+      <tr>
+        <td colspan="3"><span role="status">Cargando contactos...</span></td>
+      </tr>
+
+    } @else if (error()) {
+
+      <tr>
+        <td colspan="3"><span role="alert">No se pudieron cargar los contactos.</span></td>
+      </tr>
+
+    } @else {
+
+      @for (contact of contacts(); track contact.id) {
+        <tr app-contact-row [contact]="contact"></tr>
+      } @empty {
+        <tr>
+          <td colspan="3"><span role="status">No hay contactos disponibles.</span></td>
+        </tr>
+      }
+
     }
+
   </tbody>
 </table>

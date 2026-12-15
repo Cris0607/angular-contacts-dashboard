@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ContactRow } from '../contact-row/contact-row';
+import { ContactsService } from '../../services/contacts';
 
-// Interfaz que define la estructura de un contacto
+// La interfaz Contact se conserva
 export interface Contact {
   id: number;
   name: string;
@@ -15,29 +16,25 @@ export interface Contact {
   templateUrl: './contact-list.html',
   styleUrl: './contact-list.css'
 })
-export class ContactList {
+export class ContactList implements OnInit {
 
-  contacts: Contact[] = [
-    {
-      id: 1,
-      name: 'Maria López',
-      email: 'maria@example.com'
-    },
-    {
-      id: 2,
-      name: 'Carlos Ruiz',
-      email: 'carlos@example.com'
-    },
-    {
-      id: 3,
-      name: 'Ana Gómez',
-      email: 'ana@example.com'
-    },
-    {
-      id: 4,
-      name: 'Luis Fernández',
-      email: 'luis@example.com'
-    }
-  ];
+  private contactsService = inject(ContactsService);
 
+  protected contacts = signal<Contact[]>([]);
+
+  protected cargando = signal(true);
+  protected error = signal(false);
+
+  ngOnInit(): void {
+    this.contactsService.getContacts().subscribe({
+      next: (contactos) => {
+        this.contacts.set(contactos);
+        this.cargando.set(false);
+      },
+      error: () => {
+        this.error.set(true);
+        this.cargando.set(false);
+      }
+    });
+  }
 }

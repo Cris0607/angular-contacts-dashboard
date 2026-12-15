@@ -1,59 +1,42 @@
-# DashboardApp
+# Angular Contacts Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+A single-page contact table that loads sample names and email addresses from JSONPlaceholder. The table separates REST access, list state, and row rendering so the same row component can render each contact.
 
-## Development server
+**Stack** · Angular 22.1 · TypeScript 6 · RxJS 7.8 · Bootstrap 5.3 · Vitest
 
-To start a local development server, run:
+## Project status
 
-```bash
-ng serve
+This guide covers `feature/contacts-api` at `c495827` and its documentation branch. `main` has the Angular and Bootstrap dashboard with static contacts. The feature branch adds live REST loading and integrates the list into the root template.
+
+## How it works
+
+- [`src/app/services/contacts.ts`](src/app/services/contacts.ts) injects Angular `HttpClient` and returns an RxJS observable for [JSONPlaceholder's users endpoint](https://jsonplaceholder.typicode.com/users).
+- [`src/app/components/contact-list/`](src/app/components/contact-list) shows distinct loading, empty, and error states and passes each result to the reusable row component.
+- [`src/app/components/contact-row/`](src/app/components/contact-row) renders the ID, name, and email.
+- The dashboard is embedded in the root view. The implementation has no contact detail route.
+
+## Run locally
+
+Use Node.js 24.15+ in the 24.x line and npm. Run these commands from the repository root. The endpoint is defined in the service and requires internet access.
+
+```sh
+npm ci
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open [http://localhost:4200](http://localhost:4200).
 
-## Code scaffolding
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Run the Angular development server |
+| `npm run build` | Compile the application |
+| `npm run watch` | Watch and rebuild with development settings |
+| `npm test -- --watch=false` | Run the configured Angular/Vitest suite once |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The Vitest suite verifies loading, a populated response, an empty response, and a failed request with a mocked service. The row spec supplies the required input and checks each rendered field. For a manual check, open the dashboard, then disable network access and reload to verify the failure message.
 
-```bash
-ng generate component component-name
-```
+## Contributions
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Cristhian built the Angular and Bootstrap dashboard (`a6b50ff`), the REST service (`f0d554f`), and the loading state and root integration (`bd1e746`, `c495827`).
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Author** · [Cristhian Guamán](https://github.com/Cris0607)

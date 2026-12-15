@@ -2,14 +2,12 @@ import { Component, input } from '@angular/core';
 import { Contact } from '../contact-list/contact-list';
 
 @Component({
-  selector: 'app-contact-row',
+  selector: 'tr[app-contact-row]',
   standalone: true,
   template: `
-    <tr>
-      <td>{{ contact().id }}</td>
-      <td>{{ contact().name }}</td>
-      <td>{{ contact().email }}</td>
-    </tr>
+    <td>{{ contact().id }}</td>
+    <td>{{ contact().name }}</td>
+    <td>{{ contact().email }}</td>
   `
 })
 export class ContactRow {
