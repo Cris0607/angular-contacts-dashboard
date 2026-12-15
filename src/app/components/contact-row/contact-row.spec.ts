@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ContactRow } from './contact-row';
 
 describe('ContactRow', () => {
-  let component: ContactRow;
   let fixture: ComponentFixture<ContactRow>;
 
   beforeEach(async () => {
@@ -11,11 +10,17 @@ describe('ContactRow', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(ContactRow);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.componentRef.setInput('contact', {
+      id: 42,
+      name: 'Contacto de prueba',
+      email: 'contacto@example.invalid',
+    });
+    fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders the identifier, name and email from the required input', () => {
+    const vista: HTMLElement = fixture.nativeElement;
+    const celdas = Array.from(vista.querySelectorAll('td'), (celda) => celda.textContent?.trim());
+    expect(celdas).toEqual(['42', 'Contacto de prueba', 'contacto@example.invalid']);
   });
 });

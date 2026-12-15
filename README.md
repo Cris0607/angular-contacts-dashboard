@@ -11,11 +11,9 @@ This guide covers `feature/contacts-api` at `c495827` and its documentation bran
 ## How it works
 
 - [`src/app/services/contacts.ts`](src/app/services/contacts.ts) injects Angular `HttpClient` and returns an RxJS observable for [JSONPlaceholder's users endpoint](https://jsonplaceholder.typicode.com/users).
-- [`src/app/components/contact-list/`](src/app/components/contact-list) subscribes, renders a loading row, and passes each result to the reusable row component.
+- [`src/app/components/contact-list/`](src/app/components/contact-list) shows distinct loading, empty, and error states and passes each result to the reusable row component.
 - [`src/app/components/contact-row/`](src/app/components/contact-row) renders the ID, name, and email.
 - The dashboard is embedded in the root view. The implementation has no contact detail route.
-
-If the request fails, the loading row disappears and the table remains empty. A visible failure message and retry action are follow-up work.
 
 ## Run locally
 
@@ -37,7 +35,7 @@ Open [http://localhost:4200](http://localhost:4200).
 | `npm run watch` | Watch and rebuild with development settings |
 | `npm test -- --watch=false` | Run the configured Angular/Vitest suite once |
 
-The current suite passes four tests and fails one. The ContactRow spec renders the component without supplying its required contact input (NG0950). A follow-up integration test should mock the HTTP response and verify success, loading, and failure. For a manual check, confirm the loading row and populated table and repeat with network access disabled to observe the current empty-table behavior.
+The Vitest suite verifies loading, a populated response, an empty response, and a failed request with a mocked service. The row spec supplies the required input and checks each rendered field. For a manual check, open the dashboard, then disable network access and reload to verify the failure message.
 
 ## Contributions
 

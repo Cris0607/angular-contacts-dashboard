@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ContactRow } from '../contact-row/contact-row';
 import { ContactsService } from '../../services/contacts';
 
@@ -20,18 +20,20 @@ export class ContactList implements OnInit {
 
   private contactsService = inject(ContactsService);
 
-  contacts: Contact[] = [];
+  protected contacts = signal<Contact[]>([]);
 
-  cargando = true;
+  protected cargando = signal(true);
+  protected error = signal(false);
 
   ngOnInit(): void {
     this.contactsService.getContacts().subscribe({
-      next: (d) => {
-        this.contacts = d;
-        this.cargando = false;
+      next: (contactos) => {
+        this.contacts.set(contactos);
+        this.cargando.set(false);
       },
       error: () => {
-        this.cargando = false;
+        this.error.set(true);
+        this.cargando.set(false);
       }
     });
   }
