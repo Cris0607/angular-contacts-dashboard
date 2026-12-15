@@ -17,11 +17,9 @@ This guide covers `feature/contacts-api` at `c495827` and its documentation bran
 
 ## Run locally
 
-Use Node.js 24.15+ in the 24.x line and npm. The repo declares npm 11.13.0. The endpoint is defined in the service and requires internet access.
+Use Node.js 24.15+ in the 24.x line and npm. Run these commands from the repository root. The endpoint is defined in the service and requires internet access.
 
 ```sh
-git clone --branch feature/contacts-api https://github.com/Cris0607/angular-contacts-dashboard.git
-cd angular-contacts-dashboard
 npm ci
 npm start
 ```
